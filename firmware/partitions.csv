@@ -1,0 +1,22 @@
+# Partition table for frmw-ota framework.
+# Total flash: 4 MB. Two OTA slots of 1.875 MB + dedicated NVS for framework state.
+#
+# Layout:
+#   0x00000 - 0x0FFFF  bootloader (60 KB room — fits anti-rollback bootloader)
+#   0x10000 - 0x10FFF  partition table (4 KB)
+#   0x11000 - 0x16FFF  nvs (24 KB)
+#   0x17000 - 0x18FFF  otadata (8 KB)
+#   0x19000 - 0x19FFF  phy_init (4 KB)
+#   0x1A000 - 0x1FFFF  reserved gap (24 KB) — OTA slots must be 64 KB-aligned
+#   0x20000 - 0x1FFFFF ota_0  (1.875 MB)
+#   0x200000- 0x3DFFFF ota_1  (1.875 MB)
+#   0x3E0000- 0x3EFFFF ota_nvs (64 KB)
+#   0x3F0000- 0x3FFFFF unused (64 KB)
+#
+# Name,     Type, SubType, Offset,   Size,    Flags
+nvs,        data, nvs,     0x11000,  0x6000,
+otadata,    data, ota,     0x17000,  0x2000,
+phy_init,   data, phy,     0x19000,  0x1000,
+ota_0,      app,  ota_0,   0x20000,  0x1E0000,
+ota_1,      app,  ota_1,   0x200000, 0x1E0000,
+ota_nvs,    data, nvs,     0x3E0000, 0x10000,

@@ -1,0 +1,22 @@
+# Build artifacts
+build/
+managed_components/
+dependencies.lock
+.cache/
+
+# Generated from sdkconfig.defaults on first build; per-developer.
+sdkconfig
+sdkconfig.old
+
+# Pinned CA is environment-specific; do not commit.
+main/server_root_ca.pem
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db

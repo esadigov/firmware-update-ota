@@ -1,0 +1,68 @@
+menu "frmw-ota Framework"
+
+config OTA_FW_CHECK_INTERVAL_S
+    int "Manifest poll interval (seconds)"
+    default 3600
+    range 60 86400
+    help
+        How often the poll task fetches the manifest from the update server.
+        Default is 1 hour. Overridable per-instance via ota_framework_config_t.
+
+config OTA_FW_HEALTH_TIMEOUT_S
+    int "Probationary boot health-check timeout (seconds)"
+    default 300
+    range 30 3600
+    help
+        Window after boot during which the application health-check must
+        return ESP_OK. On timeout or non-OK return, the framework triggers
+        an automatic rollback to the previous slot. Default is 5 minutes.
+
+config OTA_FW_DOWNLOAD_BUF_SIZE
+    int "Streaming download buffer size (bytes)"
+    default 4096
+    range 1024 16384
+    help
+        Buffer used between esp_http_client_read and esp_ota_write. Larger
+        is slightly faster but uses more heap; 4 KB is a good default.
+
+config OTA_FW_TASK_STACK
+    int "Framework task stack size (bytes)"
+    default 8192
+    range 4096 16384
+    help
+        Stack size used by both the poll task and the worker task.
+
+config OTA_FW_TASK_PRIORITY
+    int "Framework task priority"
+    default 5
+    range 1 20
+    help
+        Should be lower than the modem driver and higher than typical
+        application tasks. 5 is a reasonable default for ESP-IDF.
+
+config OTA_FW_PROGRESS_INTERVAL_BYTES
+    int "Emit DOWNLOAD_PROGRESS every N bytes"
+    default 32768
+    range 1024 1048576
+    help
+        Throttle for OTA_EVT_DOWNLOAD_PROGRESS event emission. The event
+        fires roughly every N bytes received; smaller values mean more
+        granular reporting at the cost of more event traffic.
+
+config OTA_FW_NVS_NAMESPACE
+    string "NVS namespace for framework state"
+    default "ota_fw"
+    help
+        NVS namespace used to persist pending_verify flag, retry counters,
+        etc. Stored in the dedicated ota_nvs partition.
+
+#
+# Required project-level Kconfig (verified at build time):
+#   CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+#   CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK=y
+#   CONFIG_PARTITION_TABLE_CUSTOM=y     (with custom partitions.csv)
+#
+# These are set in sdkconfig.defaults at the project root.
+#
+
+endmenu

@@ -1,0 +1,44 @@
+menu "SIM7600 Clock Example"
+
+    config EXAMPLE_MODEM_APN
+        string "Cellular APN"
+        default "internet"
+        help
+            Access Point Name for your SIM's carrier. Common values:
+            "internet" (many EU carriers), "hologram" (Hologram.io),
+            "iot.1nce.net" (1NCE), "soracom.io" (Soracom). Ask your
+            carrier if unsure -- the wrong APN will fail PPP setup.
+
+    config EXAMPLE_MODEM_PIN
+        string "SIM PIN (blank if disabled)"
+        default ""
+        help
+            PIN code for the SIM card. Leave empty if the SIM has PIN
+            lock disabled (most IoT SIMs).
+
+    config EXAMPLE_TIMEZONE
+        string "POSIX TZ string"
+        default "UTC0"
+        help
+            POSIX-style timezone for the clock output, e.g. "UTC0",
+            "CET-1CEST,M3.5.0,M10.5.0/3", "EST5EDT,M3.2.0,M11.1.0".
+
+    config EXAMPLE_NTP_SERVER
+        string "NTP server"
+        default "pool.ntp.org"
+    
+    config EXAMPLE_OTA_MANIFEST_URL
+        string "OTA manifest URL"
+        default "https://updates.example.com/firmware/manifest"
+
+    config EXAMPLE_OTA_DEVICE_ID
+        string "Device identifier"
+        default "device-001"
+
+    config EXAMPLE_MODEM_PPP_BAUD
+        int "ESP<->modem UART baud during PPP data"
+        default 115200
+        help
+            115200 works fine. Change to 38400 if needed
+
+endmenu
